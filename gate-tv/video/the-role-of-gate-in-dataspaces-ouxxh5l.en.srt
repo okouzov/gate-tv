@@ -1,0 +1,137 @@
+1
+00:00:04,000 --> 00:00:09,475
+A data space lets organisations find,
+share and use data under agreed rules.
+
+2
+00:00:09,525 --> 00:00:15,290
+The organisation providing the data can
+set who may use it and for what purpose.
+
+3
+00:00:15,490 --> 00:00:22,608
+When public authorities, businesses and researchers
+can combine information from different sources,
+
+4
+00:00:22,658 --> 00:00:28,690
+they can improve services, plan transport
+or make better decisions about energy use.
+
+5
+00:00:28,890 --> 00:00:33,499
+GATE Institute plays a leading
+role in data spaces in Bulgaria.
+
+6
+00:00:33,549 --> 00:00:37,936
+It joined the International Data
+Spaces Association in 2021,
+
+7
+00:00:37,986 --> 00:00:41,190
+became its Bulgarian hub the following year,
+
+8
+00:00:41,240 --> 00:00:44,740
+and initiated Bulgaria’s
+first Urban Data Space.
+
+9
+00:00:44,940 --> 00:00:49,198
+IDSA recognised GATE’s director,
+Professor Sylvia Ilieva,
+
+10
+00:00:49,248 --> 00:00:55,320
+as an ambassador for her work promoting
+international cooperation on data spaces.
+
+11
+00:00:55,520 --> 00:01:01,662
+GATE went on to certify its connector and
+became an authorised training provider,
+
+12
+00:01:01,712 --> 00:01:06,020
+helping institutions build the
+skills to run data spaces.
+
+13
+00:01:06,220 --> 00:01:11,956
+The European Union supports common data
+spaces for mobility, health, energy,
+
+14
+00:01:12,006 --> 00:01:14,240
+agriculture and other sectors.
+
+15
+00:01:14,440 --> 00:01:17,920
+GATE actively contributes
+to these initiatives and
+
+16
+00:01:17,970 --> 00:01:21,943
+participates in European
+projects related to data spaces.
+
+17
+00:01:21,993 --> 00:01:26,249
+The projects span mobility in
+Sofia, regional digital health,
+
+18
+00:01:26,299 --> 00:01:29,920
+compliance by design and
+energy-efficient districts.
+
+19
+00:01:30,120 --> 00:01:36,462
+GATE also leads DataTwin - a research project
+addressing interoperability in data spaces.
+
+20
+00:01:36,512 --> 00:01:42,709
+With partners in Ireland and Norway, it studies
+how different systems can interpret the
+
+21
+00:01:42,759 --> 00:01:48,670
+same data consistently and apply agreed
+usage rules when sharing it across borders.
+
+22
+00:01:48,870 --> 00:01:54,243
+In GATE’s testbed, here’s how an
+energy efficiency study could work.
+
+23
+00:01:54,293 --> 00:01:57,992
+GIS Sofia publishes an
+offer for building data.
+
+24
+00:01:58,042 --> 00:02:01,740
+Overgas offers aggregated
+gas consumption data.
+
+25
+00:02:01,940 --> 00:02:06,650
+GATE finds both offers in the catalogue
+and requests access for the study.
+
+26
+00:02:06,850 --> 00:02:10,077
+Once access is approved
+under the agreed terms,
+
+27
+00:02:10,127 --> 00:02:14,400
+GATE combines the data to identify
+areas for further analysis.
+
+28
+00:02:14,600 --> 00:02:19,750
+GATE is a trusted partner for
+putting data spaces into practice.

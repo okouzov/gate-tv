@@ -1,0 +1,137 @@
+{
+  "_doc": "GATE TV playlist. Paths are relative to this file. src = MP4 (H.264); poster = optional JPG/PNG still; subs = optional subtitles bg/en, .vtt or .srt (both work). t = title, d = optional short description (plain text or {\"bg\": \"…\", \"en\": \"…\"}). A part of the title in brackets is drawn in colour c; nl = put the bracket on its own line. categories = the list offered in the staff panel (id + name bg/en); a clip's cat holds one of these ids. Edit the list here; ids already used by clips should stay.",
+  "categories": [
+    {
+      "id": "future-cities",
+      "bg": "Future Cities",
+      "en": "Future Cities"
+    },
+    {
+      "id": "digital-health",
+      "bg": "Digital Health",
+      "en": "Digital Health"
+    },
+    {
+      "id": "disinformation",
+      "bg": "Disinformation",
+      "en": "Disinformation"
+    },
+    {
+      "id": "smart-industry",
+      "bg": "Smart Industry",
+      "en": "Smart Industry"
+    },
+    {
+      "id": "data-spaces",
+      "bg": "Data Spaces",
+      "en": "Data Spaces"
+    },
+    {
+      "id": "reliable-modelling",
+      "bg": "Reliable Computational Modelling",
+      "en": "Reliable Computational Modelling"
+    },
+    {
+      "id": "other",
+      "bg": "Друго",
+      "en": "Other"
+    }
+  ],
+  "videos": [
+    {
+      "id": "beyond-detection-oo3hw5z",
+      "src": "video/beyond-detection-oo3hw5z.mp4",
+      "t": {
+        "bg": "Отвъд откриването",
+        "en": "Beyond Detection"
+      },
+      "subs": {
+        "bg": "video/beyond-detection-oo3hw5z.bg.srt",
+        "en": "video/beyond-detection-oo3hw5z.en.srt"
+      },
+      "poster": "video/beyond-detection-oo3hw5z.jpg",
+      "cat": "disinformation"
+    },
+    {
+      "id": "dataspaces-practical-benefits-ou09135",
+      "src": "video/dataspaces-practical-benefits-ou09135.mp4",
+      "t": {
+        "bg": "Пространства за данни - практически ползи",
+        "en": "DataSpaces - Practical Benefits"
+      },
+      "subs": {
+        "bg": "video/dataspaces-practical-benefits-ou09135.bg.srt",
+        "en": "video/dataspaces-practical-benefits-ou09135.en.srt"
+      },
+      "poster": "video/dataspaces-practical-benefits-ou09135.jpg",
+      "cat": "data-spaces"
+    },
+    {
+      "id": "the-role-of-gate-in-dataspaces-ouxxh5l",
+      "src": "video/the-role-of-gate-in-dataspaces-ouxxh5l.mp4",
+      "t": {
+        "bg": "Ролята на GATE в пространствата за данни",
+        "en": "The Role of GATE in DataSpaces"
+      },
+      "subs": {
+        "bg": "video/the-role-of-gate-in-dataspaces-ouxxh5l.bg.srt",
+        "en": "video/the-role-of-gate-in-dataspaces-ouxxh5l.en.srt"
+      },
+      "poster": "video/the-role-of-gate-in-dataspaces-ouxxh5l.jpg",
+      "cat": "data-spaces"
+    },
+    {
+      "id": "how-does-a-digital-twin-work-gate-ovxav4g",
+      "src": "video/how-does-a-digital-twin-work-gate-ovxav4g.mp4",
+      "t": {
+        "bg": "Как работи дигиталния близнак",
+        "en": "How Does a Digital Twin Work"
+      },
+      "subs": {},
+      "poster": "video/how-does-a-digital-twin-work-gate-ovxav4g.jpg",
+      "cat": "future-cities"
+    },
+    {
+      "id": "data-protection-in-practice-gate-oxs2p33",
+      "src": "video/data-protection-in-practice-gate-oxs2p33.mp4",
+      "t": {
+        "bg": "Защита на данните на практика",
+        "en": "Data Protection in Practice"
+      },
+      "subs": {
+        "bg": "video/data-protection-in-practice-gate-oxs2p33.bg.srt",
+        "en": "video/data-protection-in-practice-gate-oxs2p33.en.srt"
+      },
+      "poster": "video/data-protection-in-practice-gate-oxs2p33.jpg",
+      "cat": "other"
+    },
+    {
+      "id": "in-the-shade-at-four-gate-p082ig2",
+      "src": "video/in-the-shade-at-four-gate-p082ig2.mp4",
+      "t": {
+        "bg": "В 4 на сянка",
+        "en": "In the Shade at Four"
+      },
+      "subs": {
+        "bg": "video/in-the-shade-at-four-gate-p082ig2.bg-2.srt",
+        "en": "video/in-the-shade-at-four-gate-p082ig2.en.srt"
+      },
+      "poster": "video/in-the-shade-at-four-gate-p082ig2.jpg",
+      "cat": "future-cities"
+    },
+    {
+      "id": "between-bedside-exams-c9rutog",
+      "src": "video/between-bedside-exams-c9rutog.mp4",
+      "t": {
+        "bg": "Между прегледите на болничното легло",
+        "en": "Between Bedside Exams"
+      },
+      "subs": {
+        "bg": "video/between-bedside-exams-c9rutog.bg.srt",
+        "en": "video/between-bedside-exams-c9rutog.en.srt"
+      },
+      "poster": "video/between-bedside-exams-c9rutog.jpg",
+      "cat": "digital-health"
+    }
+  ]
+}

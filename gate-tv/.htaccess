@@ -1,0 +1,36 @@
+# GATE TV — Apache settings for this folder (needs AllowOverride for FileInfo/Options/Limit).
+
+# file types: subtitles must be served as text, videos with the right type
+AddType text/vtt .vtt
+AddType "text/plain; charset=utf-8" .srt
+AddType video/mp4 .mp4 .m4v
+AddType video/webm .webm
+
+# allow large video uploads through api.php (0 = no Apache limit; PHP limits are in .user.ini)
+LimitRequestBody 0
+
+# PHP running as an Apache module ignores .user.ini, so the same limits are repeated here
+<IfModule mod_php.c>
+  php_value post_max_size 2048M
+  php_value upload_max_filesize 2048M
+  php_value max_execution_time 900
+  php_value max_input_time 900
+</IfModule>
+<IfModule mod_php7.c>
+  php_value post_max_size 2048M
+  php_value upload_max_filesize 2048M
+  php_value max_execution_time 900
+  php_value max_input_time 900
+</IfModule>
+
+# unfinished uploads and the PHP settings file are never served
+<FilesMatch "\.(part|tmp)$|^\.user\.ini$">
+  Require all denied
+</FilesMatch>
+
+# the playlist is always read fresh
+<IfModule mod_headers.c>
+  <FilesMatch "\.json$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GATE TV</title>
+<link rel="stylesheet" href="gate-tv/gate-tv.css">
+<style>
+  /* demo page only — imitates a light intranet portal page around the module */
+  body{margin:0;background:#f3f5f9;color:#1b2333;font-family:"Golos Text",system-ui,sans-serif}
+  .bar{display:flex;align-items:center;gap:14px;padding:12px 24px;background:#101a2e;color:#e8edf7;font:700 15px "Geologica",system-ui,sans-serif;letter-spacing:.04em}
+  .bar small{font:500 13px "Golos Text",system-ui,sans-serif;color:#97a3ba;letter-spacing:0;flex:1}
+  main{max-width:1280px;margin:0 auto;padding:28px 24px 60px}
+  @media (max-width:560px){main{padding:16px 16px 40px}.bar{padding:12px 16px}.bar small{display:none}}
+</style>
+</head>
+<body>
+  <div class="bar">GATE Intranet <small>· демо страница за модула</small></div>
+  <main>
+    <div class="gate-tv" data-videos="gate-tv/videos.json" data-lang="bg" data-theme="light"></div>
+  </main>
+  <script src="gate-tv/gate-tv.js" defer></script>
+  <script>
+    /* ...and when BG / EN is switched inside the module */
+    document.addEventListener('gatetv:lang', e => { document.documentElement.lang = e.detail; });
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# PHP back end and the local test server hold the staff password hash: keep them off the public repo
+gate-tv/api.php
+server.py
+# unfinished uploads / temp saves
+*.part
+*.tmp

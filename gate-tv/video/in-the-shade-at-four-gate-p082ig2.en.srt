@@ -1,0 +1,283 @@
+1
+00:00:00,500 --> 00:00:04,030
+Maya has promised her grandfather
+two things for his birthday:
+
+2
+00:00:04,030 --> 00:00:07,670
+a slice of cherry pie and a walk
+to their favourite bench.
+
+3
+00:00:07,980 --> 00:00:09,650
+She draws him a map.
+
+4
+00:00:09,650 --> 00:00:13,910
+Straight down the boulevard,
+left at the bakery. Easy.
+
+5
+00:00:14,210 --> 00:00:17,180
+Except that on a July afternoon in Sofia,
+
+6
+00:00:17,180 --> 00:00:19,990
+the shortest way can
+feel like the longest.
+
+7
+00:00:20,300 --> 00:00:22,160
+Maya turns the card over.
+
+8
+00:00:22,160 --> 00:00:25,690
+Where will the shade be when
+Grandpa sets out at four?
+
+9
+00:00:27,500 --> 00:00:31,570
+One thermometer can tell Maya
+how hot it is outside her window.
+
+10
+00:00:31,570 --> 00:00:35,170
+It can’t tell her what it
+feels like six streets away.
+
+11
+00:00:35,480 --> 00:00:38,840
+For that, you need to put
+many observations together:
+
+12
+00:00:38,840 --> 00:00:42,540
+temperatures changing hour by
+hour, the shapes of buildings,
+
+13
+00:00:42,540 --> 00:00:45,920
+the position of the sun,
+the trees along each street.
+
+14
+00:00:45,920 --> 00:00:48,660
+That’s the idea behind big data.
+
+15
+00:00:48,960 --> 00:00:51,510
+At Sofia University’s GATE Institute,
+
+16
+00:00:51,510 --> 00:00:55,020
+researchers have built
+a digital twin of part of Sofia:
+
+17
+00:00:55,020 --> 00:00:57,820
+a city model where they
+can try things out.
+
+18
+00:00:58,120 --> 00:01:00,310
+Imagine planting a tree in it.
+
+19
+00:01:00,310 --> 00:01:03,850
+Fast-forward to a summer
+afternoon years from now.
+
+20
+00:01:03,850 --> 00:01:07,470
+Would its shade reach the people
+waiting at the bus stop?
+
+21
+00:01:09,270 --> 00:01:14,260
+At the bakery, the very thing Maya is
+trying to avoid could help pay the bills.
+
+22
+00:01:14,570 --> 00:01:18,360
+The baker is thinking of putting
+solar panels on his roof.
+
+23
+00:01:18,360 --> 00:01:21,610
+Which side gets the most
+sun over a whole year?
+
+24
+00:01:21,920 --> 00:01:25,430
+GATE researchers have studied
+that question across Sofia,
+
+25
+00:01:25,430 --> 00:01:28,840
+taking account of buildings
+and the surrounding terrain.
+
+26
+00:01:29,150 --> 00:01:33,770
+Now add something only the baker knows:
+when he switches on his ovens.
+
+27
+00:01:33,770 --> 00:01:37,330
+His first batch is already
+out before sunrise.
+
+28
+00:01:37,640 --> 00:01:40,420
+Putting those two daily
+rhythms side by side
+
+29
+00:01:40,420 --> 00:01:43,490
+helps him decide how many
+panels are worth buying.
+
+30
+00:01:45,300 --> 00:01:49,910
+Maya’s mum works with another kind
+of pattern: the way a person moves.
+
+31
+00:01:49,910 --> 00:01:52,260
+Picture a nurse on a night shift.
+
+32
+00:01:52,560 --> 00:01:56,030
+Behind one door,
+a patient rolls over in bed.
+
+33
+00:01:56,030 --> 00:02:00,700
+Behind another, a movement could be
+the start of an epileptic seizure.
+
+34
+00:02:01,010 --> 00:02:04,500
+How do you learn which
+movements deserve a closer look?
+
+35
+00:02:04,500 --> 00:02:08,980
+You study many examples with
+patients and medical specialists.
+
+36
+00:02:09,280 --> 00:02:11,430
+A team at GATE helped develop a system
+
+37
+00:02:11,430 --> 00:02:15,230
+that analyses movement on
+video and can alert staff.
+
+38
+00:02:15,530 --> 00:02:20,060
+It has been tested in a specialist
+epilepsy clinic in the Netherlands.
+
+39
+00:02:20,370 --> 00:02:24,040
+The images are processed
+to protect patients’ privacy.
+
+40
+00:02:24,040 --> 00:02:27,780
+When an alert comes,
+it’s a nurse who opens the door.
+
+41
+00:02:29,580 --> 00:02:32,950
+Back in Sofia, Maya has
+found a shady route.
+
+42
+00:02:32,950 --> 00:02:37,520
+Grandpa takes one look at her drawing
+and taps a corner with his finger.
+
+43
+00:02:37,830 --> 00:02:41,980
+He knows that corner.
+Twelve steps, and no handrail.
+
+44
+00:02:41,980 --> 00:02:45,600
+From above, it looked like
+a perfectly good path.
+
+45
+00:02:45,910 --> 00:02:50,330
+This is where a city model needs
+the people who actually walk its streets.
+
+46
+00:02:50,640 --> 00:02:52,460
+GATE started an Urban Data Space
+
+47
+00:02:52,460 --> 00:02:57,660
+so organisations can share information
+about the city under agreed rules.
+
+48
+00:02:57,970 --> 00:03:02,870
+One of its questions is whether families
+can reach the services they need on foot.
+
+49
+00:03:03,180 --> 00:03:05,960
+A kindergarten may be close on a map.
+
+50
+00:03:05,960 --> 00:03:09,170
+Where’s the entrance? Is there a crossing?
+
+51
+00:03:09,470 --> 00:03:11,690
+Maya picks up her pencil again.
+
+52
+00:03:11,690 --> 00:03:14,700
+Grandpa knows a way in by the lime trees.
+
+53
+00:03:16,510 --> 00:03:20,540
+At four o’clock, the shade
+reaches halfway across the bench.
+
+54
+00:03:20,540 --> 00:03:21,880
+Room for two.
+
+55
+00:03:22,190 --> 00:03:27,160
+For the baker, a year of sunshine helps
+him decide where to put his savings.
+
+56
+00:03:27,460 --> 00:03:32,060
+For a nurse, a few seconds of movement
+can be a reason to open a door.
+
+57
+00:03:32,370 --> 00:03:35,020
+For Maya, a city’s worth of information
+
+58
+00:03:35,020 --> 00:03:38,030
+comes down to one good
+afternoon with Grandpa.
+
+59
+00:03:38,030 --> 00:03:40,440
+That’s what big data can look like.
+
+60
+00:03:40,750 --> 00:03:44,200
+What would you like to find out
+about the street where you live?

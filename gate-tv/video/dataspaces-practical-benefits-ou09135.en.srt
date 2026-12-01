@@ -1,0 +1,228 @@
+1
+00:00:00,500 --> 00:00:05,878
+Cities, businesses and research
+organisations collect data every day.
+
+2
+00:00:05,928 --> 00:00:11,070
+Bus timetables, air quality
+measurements, energy use in buildings.
+
+3
+00:00:11,370 --> 00:00:15,660
+This information can help
+us solve practical problems.
+
+4
+00:00:15,710 --> 00:00:22,410
+But the data we need is often held by
+different organisations, in different systems.
+
+5
+00:00:22,710 --> 00:00:27,976
+A data space allows organisations to
+share and use data under agreed rules.
+
+6
+00:00:28,026 --> 00:00:33,222
+Participants can find out what data
+is available, agree on the conditions,
+
+7
+00:00:33,272 --> 00:00:34,569
+and request access.
+
+8
+00:00:34,619 --> 00:00:38,680
+Common standards help their
+systems understand each other.
+
+9
+00:00:38,980 --> 00:00:45,667
+A data holder can decide which data to
+offer, who may use it, and for what purpose.
+
+10
+00:00:45,717 --> 00:00:48,427
+Some data may be freely available.
+
+11
+00:00:48,477 --> 00:00:52,810
+Other data may require payment
+or specific permission.
+
+12
+00:00:52,860 --> 00:00:56,950
+These choices are part of
+how the data space works.
+
+13
+00:00:57,250 --> 00:00:58,338
+Think of a city.
+
+14
+00:00:58,388 --> 00:01:01,610
+Transport data can help
+people plan a journey.
+
+15
+00:01:01,660 --> 00:01:05,664
+Air quality measurements can
+support pollution forecasts.
+
+16
+00:01:05,714 --> 00:01:11,710
+Building data and energy consumption can
+help identify where improvements are needed.
+
+17
+00:01:12,010 --> 00:01:19,225
+A data space makes it easier for the organisations involved to work with one another’s information.
+
+18
+00:01:19,275 --> 00:01:24,875
+City planners can make better-informed
+decisions, researchers can test ideas,
+
+19
+00:01:24,925 --> 00:01:28,030
+and businesses can
+develop useful services.
+
+20
+00:01:28,330 --> 00:01:34,248
+In Bulgaria, the GATE Institute at Sofia
+University initiated the Urban Data Space,
+
+21
+00:01:34,298 --> 00:01:36,405
+launched in twenty twenty-two.
+
+22
+00:01:36,455 --> 00:01:38,562
+It brings public institutions,
+
+23
+00:01:38,612 --> 00:01:44,890
+companies and other organisations together
+to share data and develop urban applications.
+
+24
+00:01:45,190 --> 00:01:50,975
+Early pilots included air quality prediction
+and assessing access to local services.
+
+25
+00:01:51,025 --> 00:01:55,908
+By combining population data, building
+locations and pedestrian routes,
+
+26
+00:01:55,958 --> 00:02:03,480
+planners can examine whether services are within a fifteen-minute walk and whether they have enough capacity.
+
+27
+00:02:03,780 --> 00:02:09,320
+Across Europe, common data spaces are
+being developed in areas such as mobility,
+
+28
+00:02:09,370 --> 00:02:10,578
+energy and health.
+
+29
+00:02:10,628 --> 00:02:15,330
+GATE builds on this work through
+European partnerships and projects.
+
+30
+00:02:15,630 --> 00:02:18,451
+It contributes to
+mobility pilots in Sofia,
+
+31
+00:02:18,501 --> 00:02:21,388
+data sharing for
+energy-efficient districts,
+
+32
+00:02:21,438 --> 00:02:25,460
+and the VELES project for a
+regional smart health data space.
+
+33
+00:02:25,760 --> 00:02:28,786
+GATE also provides a Data Space Testbed.
+
+34
+00:02:28,836 --> 00:02:29,171
+Here,
+
+35
+00:02:29,221 --> 00:02:38,860
+teams can test whether their systems work together and whether data-sharing conditions are correctly applied before wider use.
+
+36
+00:02:39,160 --> 00:02:42,711
+People need the skills to
+build and manage these systems.
+
+37
+00:02:42,761 --> 00:02:45,175
+They need to understand the technology,
+
+38
+00:02:45,225 --> 00:02:48,650
+the business arrangements
+and the rules for using data.
+
+39
+00:02:48,950 --> 00:02:54,540
+GATE is Bulgaria’s hub for the
+International Data Spaces Association, IDSA.
+
+40
+00:02:54,590 --> 00:03:02,210
+It is also an authorised training provider for IDSA’s Data Space Professional Qualification Programme.
+
+41
+00:03:02,510 --> 00:03:08,064
+Through this programme, GATE helps
+professionals learn how to plan,
+
+42
+00:03:08,114 --> 00:03:10,740
+develop and operate data spaces.
+
+43
+00:03:11,040 --> 00:03:14,238
+For an organisation
+considering a data space,
+
+44
+00:03:14,288 --> 00:03:17,053
+the first step is a practical question.
+
+45
+00:03:17,103 --> 00:03:19,652
+What problem are we trying to solve?
+
+46
+00:03:19,702 --> 00:03:22,900
+Then, what data would
+help, and who holds it?
+
+47
+00:03:23,200 --> 00:03:28,681
+From there, partners can agree on access,
+responsibilities and conditions of use.
+
+48
+00:03:28,731 --> 00:03:33,188
+GATE supports this process through
+research, testing and training,
+
+49
+00:03:33,238 --> 00:03:37,900
+helping organisations turn a shared
+question into a working solution.

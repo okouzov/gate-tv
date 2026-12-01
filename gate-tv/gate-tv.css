@@ -1,0 +1,325 @@
+/* GATE TV — video monitor module for the GATE intranet.
+   A faithful copy of the video library on the R&E·NET site (networks.html#videos), scoped under .gtv
+   so it does not clash with the portal's own styles. */
+@import url("https://fonts.googleapis.com/css2?family=Geologica:wght@400;600;700;800&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap");
+
+.gtv{
+  --fd:"Geologica",system-ui,sans-serif; --fb:"Golos Text",system-ui,sans-serif; --fm:"JetBrains Mono",ui-monospace,monospace;
+  --line:rgba(120,170,255,.16); --line2:rgba(120,170,255,.3);
+  --tx:#e7efff; --mut:#93a5c8;
+  --cy:#3ee6ff; --gr:#47f0a2; --pk:#ff6ad5; --on:#02131b;
+  --g1:#3ee6ff; --g2:#8f7dff; --g3:#ff6ad5;
+  --gate-or:#f49904;              /* GATE orange ("TV" in the title) */
+  --gate-gr:#22b08f;              /* GATE green (sliders) */
+  font-family:var(--fb);color:var(--tx);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);grid-template-rows:auto auto;gap:20px;row-gap:14px;align-items:start;
+}
+/* list and heading colours for a light portal page (the TV itself stays dark) */
+.gtv[data-theme="light"]{--line:rgba(25,50,110,.13);--line2:rgba(25,50,110,.26);--tx:#0b1530;--mut:#43527a;--pk:#be185d;--g1:#0891b2;--g2:#6d28d9;--g3:#db2777}
+.gtv *,.gtv *::before,.gtv *::after{box-sizing:border-box}
+
+/* header row: kicker over the list, title over the TV */
+.gtv .vpKick{grid-column:1;grid-row:1;align-self:center;margin:0;font-family:var(--fm);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--pk);display:flex;align-items:center;gap:10px}
+.gtv .vpKick::before{content:"";width:14px;height:1px;background:currentColor}
+.gtv .vpHeading{grid-column:2;grid-row:1;text-align:center;margin:0;font:600 clamp(30px,4.4vw,52px)/1.15 var(--fd);letter-spacing:-.01em;color:var(--tx)}
+.gtv .grad{background:linear-gradient(90deg,var(--g1),var(--g2) 55%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* playlist */
+.gtv .vpList{grid-column:1;grid-row:2;display:flex;flex-direction:column;gap:10px;overflow-y:auto;padding-right:6px;align-self:start;scrollbar-width:thin;scrollbar-color:rgba(255,106,213,.55) transparent}
+.gtv .vpList::-webkit-scrollbar{width:6px}
+.gtv .vpList::-webkit-scrollbar-thumb{background:rgba(255,106,213,.55);border-radius:6px}
+.gtv .vpList::-webkit-scrollbar-track{background:rgba(255,255,255,.04);border-radius:6px}
+.gtv .vpItem{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:8px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--tx);cursor:pointer;font-family:var(--fb);transition:opacity .3s,filter .3s,border-color .2s,background .2s}
+.gtv .vpItem:hover{border-color:var(--line2);background:rgba(120,170,255,.06)}
+.gtv .vpItem.on{border-color:var(--line2);background:rgba(255,255,255,.03)}
+.gtv .vpList.picked .vpItem:not(.on){opacity:.38;filter:grayscale(.85)}
+.gtv .vpList.picked .vpItem:not(.on):hover{opacity:.75;filter:none}
+.gtv .vpThumb{position:relative;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#000;display:block}
+.gtv .vpThumb img,.gtv .vpThumb video{width:100%;height:100%;object-fit:cover;display:block}
+.gtv .vpThumb i{position:absolute;inset:0;display:grid;place-items:center;color:#fff;opacity:.85}
+.gtv .vpThumb i svg{width:26px;height:26px;filter:drop-shadow(0 1px 3px #000)}
+.gtv .vpMeta b{display:block;font:600 14.5px/1.3 var(--fd)}
+.gtv .vpMeta small{display:block;margin-top:3px;font-size:12.5px;color:var(--mut);line-height:1.35}
+.gtv .vpNet{font-weight:700;white-space:nowrap}.gtv .vpNet.nl{display:block;white-space:normal}
+.gtv .vpEmpty{padding:14px;border:1px dashed var(--line2);border-radius:14px;color:var(--mut);font-size:14px}
+
+/* the TV set */
+.gtv .vp.tv{grid-column:2;grid-row:2;position:relative;padding:26px 16px 0;border-radius:26px;border:1px solid rgba(160,180,230,.18);outline:none;color:#e7efff;
+  background:linear-gradient(160deg,#1b2540 0%,#0d1428 45%,#070c1a 100%);
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.5)}
+.gtv .vp.tv:focus-visible{border-color:#3ee6ff}
+.gtv .tvBrand{position:absolute;left:50%;top:4px;transform:translateX(-50%);width:34px;height:16px;background:url(gate-logo.png) center/contain no-repeat;pointer-events:none}
+.gtv .tvOr{color:var(--gate-or)}
+.gtv .tvLed{position:absolute;right:22px;top:8px;width:7px;height:7px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 6px #ff4d6d}
+.gtv .vp.tv.playing .tvLed{background:#47f0a2;box-shadow:0 0 8px #47f0a2}
+.gtv .vpStage{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;container-type:inline-size;
+  box-shadow:0 0 0 2px #02050d,0 0 0 3px rgba(255,255,255,.05),inset 0 0 40px rgba(0,0,0,.6)}
+.gtv .vpStage::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 32%);z-index:1}
+.gtv .vpStage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:pointer}
+.gtv .vpBig{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:78px;height:78px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(4,10,23,.55);color:#fff;font-size:28px;cursor:pointer;backdrop-filter:blur(4px);transition:transform .2s,background .2s}
+.gtv .vpBig:hover{transform:translate(-50%,-50%) scale(1.07);background:rgba(62,230,255,.35)}
+.gtv .vpBig[hidden]{display:none}
+.gtv .vpSub{position:absolute;left:4%;right:4%;bottom:4px;z-index:2;text-align:center;pointer-events:none}
+.gtv .vpSub span{display:inline-block;color:#fff;font:500 clamp(10px,2.3cqw,44px)/1.3 var(--fb);
+  text-shadow:-1.5px -1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px 1.5px 0 #000,0 -1.5px 0 #000,0 1.5px 0 #000,-1.5px 0 0 #000,1.5px 0 0 #000,0 0 6px rgba(0,0,0,.8)}
+
+/* control bar */
+.gtv .vpBar{display:flex;align-items:center;gap:10px;padding:12px 4px}
+.gtv .vpBtn{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;border:1px solid rgba(120,170,255,.3);background:rgba(255,255,255,.03);color:#e7efff;cursor:pointer;font:700 12px var(--fm);padding:0}
+.gtv .vpBtn svg{width:18px;height:18px}
+.gtv .vpBtn:hover{border-color:#3ee6ff;color:#3ee6ff}
+.gtv .vpBtn:disabled{opacity:.35;cursor:default;border-color:rgba(120,170,255,.3);color:#e7efff}
+.gtv .vpCCBtn.on{background:#3ee6ff;border-color:#3ee6ff;color:#02131b}
+.gtv .vpTime{flex:none;font:500 12.5px var(--fm);color:#93a5c8;min-width:92px}
+.gtv .vpSeek,.gtv .vpVol{-webkit-appearance:none;appearance:none;height:5px;border-radius:5px;margin:0;background:linear-gradient(90deg,var(--gate-gr) var(--p,0%),rgba(255,255,255,.14) var(--p,0%));cursor:pointer}
+.gtv .vpSeek{flex:1;min-width:60px}
+.gtv .vpVol{flex:none;width:90px;--p:100%}
+.gtv .vpSeek::-webkit-slider-thumb,.gtv .vpVol::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid var(--gate-gr)}
+.gtv .vpSeek::-moz-range-thumb,.gtv .vpVol::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--gate-gr)}
+.gtv .vpCC{position:relative;flex:none}
+.gtv .vpMenu{position:absolute;right:0;bottom:calc(100% + 8px);min-width:150px;padding:6px;border-radius:12px;border:1px solid rgba(120,170,255,.3);background:#0b1834;box-shadow:0 10px 30px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:2px;z-index:5}
+.gtv .vpMenu[hidden]{display:none}
+.gtv .vpMenu button{text-align:left;padding:7px 10px;border-radius:8px;border:0;background:none;color:#93a5c8;font:500 14px var(--fb);cursor:pointer}
+.gtv .vpMenu button:hover{background:rgba(120,170,255,.1);color:#e7efff}
+.gtv .vpMenu button.on{color:#3ee6ff}
+.gtv .vpMenu button.on::before{content:'✓ '}
+
+/* switched off until a clip is chosen; CRT-style switch-on */
+.gtv .vpOff{position:absolute;inset:0;z-index:2;display:none;place-items:center;background:radial-gradient(ellipse at 50% 45%,#0b1426 0%,#03060d 70%);pointer-events:none}
+.gtv .vpOff::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+.gtv .vpOff>span{position:relative;font:600 clamp(13px,1.6cqw,20px)/1.3 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:rgba(170,190,235,.55);text-align:center;padding:0 16px;animation:gtvHint 2.6s ease-in-out infinite}
+@keyframes gtvHint{0%,100%{opacity:.55}50%{opacity:1}}
+.gtv .vp.off .vpOff{display:grid}
+.gtv .vp.off .vpBig,.gtv .vp.off .vpSub{display:none}
+.gtv .vp.off .vpBar{opacity:.45;pointer-events:none}
+.gtv .vp.switchOn .vpStage video{animation:gtvCrtOn .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes gtvCrtOn{0%{transform:scale(1,.01);filter:brightness(3)}45%{transform:scale(1,.01);filter:brightness(3)}70%{transform:scale(1,1);filter:brightness(1.8)}100%{transform:none;filter:none}}
+
+/* full screen and the in-window "big screen" keep the bezel */
+.gtv .vp.tv:fullscreen{padding:26px 18px 0;display:flex;flex-direction:column;border-radius:26px;border:1px solid rgba(160,180,230,.18)}
+.gtv .vp.tv:fullscreen::backdrop{background:#02050d}
+.gtv .vp.tv.big{position:fixed;inset:10px;z-index:10000;margin:0;padding:26px 18px 0;display:flex;flex-direction:column;border-radius:26px;border:1px solid rgba(160,180,230,.18);box-shadow:0 0 0 100vmax rgba(2,5,13,.96),inset 0 1px 0 rgba(255,255,255,.08)}
+.gtv .vp.tv:fullscreen .vpStage,.gtv .vp.tv.big .vpStage{flex:1;aspect-ratio:auto}
+.gtv .vp.tv:fullscreen .vpSub span,.gtv .vp.tv.big .vpSub span{font-size:clamp(14px,2.1cqw,44px)}
+html.gtvBigOn,html.gtvBigOn body{overflow:hidden}
+
+/* drop a video and/or subtitles straight onto the monitor */
+.gtv .vpDrop{position:absolute;inset:0;z-index:4;display:none;place-items:center;text-align:center;padding:20px;background:rgba(4,10,23,.82);border:2px dashed #3ee6ff;border-radius:12px;font:600 clamp(12px,1.7cqw,18px)/1.5 var(--fm);letter-spacing:.06em;color:#3ee6ff}
+.gtv .vp.dragging .vpDrop{display:grid}
+.gtv .vp.dragging .vpOff{display:none}
+/* volume percentage in small digits under the slider */
+.gtv .vpVolBox{position:relative;flex:none;display:flex;align-items:center}
+.gtv .vpVolPct{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);font:600 9.5px/1 var(--fm);color:#93a5c8;letter-spacing:.04em;pointer-events:none}
+/* copyright line in small letters under the seek slider */
+.gtv .vpSeekBox{position:relative;flex:1;min-width:60px;display:flex;align-items:center}
+.gtv .vpSeekBox .vpSeek{flex:1;min-width:0}
+.gtv .vpCopy{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);font:500 9.5px/1 var(--fm);color:#93a5c8;letter-spacing:.04em;white-space:nowrap;pointer-events:none}
+/* speed: vertical slider 0.5× – 2× in the menu */
+.gtv .vpSpdMenu{min-width:0;align-items:center;padding:10px 12px 12px;gap:8px}
+.gtv .vpSpdVal{font:700 13px var(--fm);color:#e7efff;min-width:46px;text-align:center;cursor:pointer}
+.gtv .vpSpdWrap{position:relative;width:58px;height:150px}
+.gtv .vpSpd{-webkit-appearance:none;appearance:none;position:absolute;left:12px;top:50%;width:150px;height:5px;margin:0;border-radius:5px;transform-origin:0 50%;transform:translate(0,75px) rotate(-90deg) translate(0,0);
+  background:linear-gradient(90deg,var(--gate-gr) var(--p,33%),rgba(255,255,255,.14) var(--p,33%));cursor:pointer}
+.gtv .vpSpd::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--gate-gr)}
+.gtv .vpSpd::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--gate-gr)}
+.gtv .vpSpdTicks{position:absolute;left:28px;top:0;bottom:0;width:30px}
+.gtv .vpSpdTicks button{position:absolute;left:0;transform:translateY(-50%);padding:0 2px;border:0;background:none;color:#93a5c8;font:600 10.5px var(--fm);cursor:pointer}
+.gtv .vpSpdTicks button:hover{color:#e7efff}
+/* links under the list: staff login (padlock) and opening an external file */
+.gtv .vpFoot{grid-column:1;grid-row:2;align-self:end;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:2px 4px}
+.gtv .vpLink{display:inline-flex;align-items:center;gap:6px;padding:4px 0;border:0;background:none;color:var(--mut);font:600 13px var(--fb);cursor:pointer}
+.gtv .vpLink svg{width:15px;height:15px;flex:none}
+.gtv .vpLink:hover{color:var(--tx)}
+.gtv .vpLink:focus-visible{outline:2px solid var(--gate-gr);outline-offset:2px;border-radius:4px}
+/* speed button (running man) */
+.gtv .vpSpdBtn.on{background:#3ee6ff;border-color:#3ee6ff;color:#02131b}
+.gtv .vpToast{position:absolute;top:12px;right:14px;z-index:3;font:700 13px var(--fm);color:#fff;background:rgba(0,0,0,.6);padding:4px 10px;border-radius:8px;opacity:0;transition:opacity .25s;pointer-events:none}
+.gtv .vpToast.show{opacity:1}
+
+@media (max-width:900px){
+  .gtv{grid-template-columns:minmax(0,1fr)}
+  .gtv .vpKick,.gtv .vpHeading,.gtv .vpList,.gtv .vp.tv{grid-column:1;grid-row:auto}
+  .gtv .vpKick{order:-2}.gtv .vpHeading{order:-1}.gtv .vp.tv{order:0}.gtv .vpList{order:1;max-height:none!important}.gtv .vpFoot{grid-column:1;grid-row:auto;order:2}
+  .gtv .vpVol{width:60px}
+}
+@media (max-width:560px){.gtv .vpVolBox{display:none}.gtv .vpCopy{font-size:7.5px;letter-spacing:0}.gtv .vpBtn{width:28px;height:28px}.gtv .vpBtn svg{width:16px;height:16px}.gtv .vpTime{font-size:10.5px}.gtv .vpSeekBox{min-width:36px}.gtv .vpTime{min-width:0}.gtv .vp.tv{padding:26px 10px 0}.gtv .vpBar{gap:8px}}
+@media (prefers-reduced-motion:reduce){.gtv .vpOff>span{animation:none}.gtv .vp.switchOn .vpStage video{animation:none}}
+
+/* ---------- staff panel (opened from the padlock; lives outside .gtv, on top of the page) ---------- */
+.gtvAdm{--a-gr:#22b08f;--a-or:#f49904;--a-tx:#1b2333;--a-mut:#5d6779;--a-line:rgba(20,35,70,.13);--a-line2:rgba(20,35,70,.26);
+  position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:16px;background:rgba(4,10,23,.62);backdrop-filter:blur(3px);
+  font-family:"Golos Text",system-ui,sans-serif;color:var(--a-tx)}
+.gtvAdm[hidden]{display:none}
+.gtvAdm *,.gtvAdm *::before,.gtvAdm *::after{box-sizing:border-box}
+.gtvAdm .gaBox{width:min(880px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 30px 80px -20px rgba(0,0,0,.55);overflow:hidden}
+.gtvAdm header{display:flex;align-items:center;gap:10px;padding:14px 18px;background:#101a2e;color:#e8edf7}
+.gtvAdm header b{font:800 16px "Geologica",system-ui,sans-serif;letter-spacing:.02em}
+.gtvAdm .gaSub2{color:#97a3ba;font-size:14px;flex:1}
+.gtvAdm .gaLock svg{width:16px;height:16px;display:block;color:var(--a-or)}
+.gtvAdm .gaX{width:32px;height:32px;border-radius:8px;border:1px solid rgba(170,190,235,.3);background:none;color:#e8edf7;font-size:20px;line-height:1;cursor:pointer}
+.gtvAdm .gaX:hover{border-color:var(--a-or);color:var(--a-or)}
+.gtvAdm .gaBody{padding:18px;overflow:auto}
+.gtvAdm .gaBtn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--a-line2);background:#fff;color:var(--a-tx);font:600 14px "Golos Text",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.gtvAdm .gaBtn svg{width:16px;height:16px}
+.gtvAdm .gaBtn:hover{border-color:var(--a-gr)}
+.gtvAdm .gaPrimary{background:var(--a-gr);border-color:var(--a-gr);color:#fff}
+.gtvAdm .gaPrimary:hover{filter:brightness(1.06)}
+.gtvAdm .gaBtn:disabled{opacity:.5;cursor:default}
+.gtvAdm input[type=password],.gtvAdm .gaTitles input{height:36px;padding:0 11px;border-radius:9px;border:1px solid var(--a-line2);font:500 14px "Golos Text",system-ui,sans-serif;color:var(--a-tx);background:#fff;min-width:0}
+.gtvAdm input:focus{outline:2px solid var(--a-gr);outline-offset:0;border-color:var(--a-gr)}
+.gtvAdm .gaLogin{max-width:360px;margin:10px auto 6px}
+.gtvAdm .gaLogin label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.gtvAdm .gaRowF{display:flex;gap:8px}.gtvAdm .gaRowF input{flex:1}
+.gtvAdm .gaErr{color:#c0263d;font-size:13px;min-height:1.2em;margin:8px 0 0}
+.gtvAdm .gaTools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.gtvAdm .gaStatus{flex:1;font-size:13px;color:var(--a-mut)}
+.gtvAdm .gaStatus.ok{color:#14805f}.gtvAdm .gaStatus.bad{color:#c0263d}
+.gtvAdm .gaHint{font-size:13px;color:var(--a-mut);margin:12px 0 14px;line-height:1.45}
+.gtvAdm .gaList{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.gtvAdm .gaEmpty{padding:18px;border:1px dashed var(--a-line2);border-radius:12px;color:var(--a-mut);text-align:center}
+.gtvAdm .gaRow{display:grid;grid-template-columns:22px 22px 112px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--a-line);border-radius:12px;background:#fff;transition:box-shadow .15s,opacity .15s}
+.gtvAdm .gaRow.dragging{opacity:.45}
+.gtvAdm .gaRow.over-top{box-shadow:0 -3px 0 var(--a-gr)}
+.gtvAdm .gaRow.over-bot{box-shadow:0 3px 0 var(--a-gr)}
+.gtvAdm .gaRow.err{border-color:#f0b4bf;background:#fff6f7}
+.gtvAdm .gaGrip{color:#9aa4b6;cursor:grab;display:grid;place-items:center}
+.gtvAdm .gaGrip svg{width:18px;height:18px}
+.gtvAdm .gaNo{font:700 13px "JetBrains Mono",monospace;color:var(--a-mut);text-align:center}
+.gtvAdm .gaTh{aspect-ratio:16/9;border-radius:7px;overflow:hidden;background:#0d1428;display:block}
+.gtvAdm .gaTh img,.gtvAdm .gaTh video{width:100%;height:100%;object-fit:cover;display:block}
+.gtvAdm .gaTitles{display:flex;flex-direction:column;gap:5px;min-width:0}
+.gtvAdm .gaTitles input{height:31px;font-size:13.5px}
+.gtvAdm .gaProg{position:relative;height:18px;border-radius:6px;background:#eef1f6;overflow:hidden}
+.gtvAdm .gaProg i{position:absolute;left:0;top:0;bottom:0;background:var(--a-gr);transition:width .2s}
+.gtvAdm .gaProg em{position:relative;display:block;text-align:center;font:600 11px/18px "JetBrains Mono",monospace;font-style:normal;color:var(--a-tx)}
+.gtvAdm .gaSubs{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.gtvAdm .gaSubs small{font-size:11px;color:var(--a-mut);text-transform:uppercase;letter-spacing:.06em}
+.gtvAdm .gaSubAdd,.gtvAdm .gaSubOn label{display:inline-block;padding:3px 9px;border-radius:7px;border:1px dashed var(--a-line2);font:700 12px "JetBrains Mono",monospace;color:var(--a-mut);cursor:pointer;white-space:nowrap}
+.gtvAdm .gaSubAdd:hover{border-color:var(--a-gr);color:var(--a-gr)}
+.gtvAdm .gaSubOn{display:inline-flex;align-items:center;gap:2px}
+.gtvAdm .gaSubOn label{border-style:solid;border-color:var(--a-gr);color:#14805f;background:rgba(34,176,143,.08)}
+.gtvAdm .gaSubOn button{width:22px;height:22px;border:0;background:none;color:var(--a-mut);font-size:16px;cursor:pointer;border-radius:5px}
+.gtvAdm .gaSubOn button:hover{color:#c0263d;background:#fdecef}
+.gtvAdm .gaMove{display:flex;gap:4px}
+.gtvAdm .gaMove button{width:32px;height:32px;border-radius:8px;border:1px solid var(--a-line2);background:#fff;color:var(--a-tx);font-size:15px;cursor:pointer;display:grid;place-items:center}
+.gtvAdm .gaMove button svg{width:17px;height:17px}
+.gtvAdm .gaMove button:hover:not(:disabled){border-color:var(--a-gr);color:#14805f}
+.gtvAdm .gaMove .gaDel:hover:not(:disabled){border-color:#c0263d;color:#c0263d}
+.gtvAdm .gaMove button:disabled{opacity:.35;cursor:default}
+@media (max-width:700px){
+  .gtvAdm .gaRow{grid-template-columns:22px 86px minmax(0,1fr);grid-template-areas:"grip th titles" "no subs subs" ". move move"}
+  .gtvAdm .gaGrip{grid-area:grip}.gtvAdm .gaNo{grid-area:no}.gtvAdm .gaTh{grid-area:th}.gtvAdm .gaTitles{grid-area:titles}
+  .gtvAdm .gaSubs{grid-area:subs;flex-direction:row;align-items:center;gap:8px}.gtvAdm .gaMove{grid-area:move;justify-content:flex-end}
+}
+
+/* category: dropdown in the staff panel, small label above the title in the playlist */
+.gtvAdm .gaCat{height:31px;padding:0 8px;border-radius:9px;border:1px solid var(--a-line2);background:#fff;color:var(--a-tx);font:600 13px "Golos Text",system-ui,sans-serif;cursor:pointer;min-width:0}
+.gtvAdm .gaCat.empty{border-color:var(--a-or);background:#fff8ec;color:#8a5a00}
+.gtvAdm .gaCat:focus{outline:2px solid var(--a-gr);outline-offset:0}
+.gtv .vpCat{display:block;margin-bottom:3px;font:700 10px/1.2 var(--fm);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--gate-gr)}
+
+/* ---------- v5: very dark orange accents, side column with category filter, faint staff/external links ---------- */
+.gtv{--gate-dor:#e86d00}                        /* very dark GATE orange: kicker, "TV", seek slider */
+.gtv .vpKick{color:var(--gate-dor)}
+.gtv .tvOr{color:var(--gate-dor)}
+.gtv .vpSeek{background:linear-gradient(90deg,var(--gate-dor) var(--p,0%),rgba(255,255,255,.14) var(--p,0%))}
+.gtv .vpSeek::-webkit-slider-thumb{border-color:var(--gate-dor)}
+.gtv .vpSeek::-moz-range-thumb{border-color:var(--gate-dor)}
+
+.gtv .vpSide{grid-column:1;grid-row:2;display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.gtv .vpSide .vpList{flex:1 1 auto;min-height:0;max-height:none}
+.gtv .vpTools{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px}
+.gtv .vpCatSel{flex:0 1 auto;max-width:62%;height:30px;padding:0 28px 0 10px;border-radius:8px;border:1px solid var(--line2);font:600 12.5px var(--fb);color:var(--tx);cursor:pointer;
+  -webkit-appearance:none;appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23e86d00' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") right 10px center/11px 8px no-repeat}
+.gtv .vpCatSel[hidden]{display:none}
+.gtv .vpCatSel:hover,.gtv .vpCatSel:focus-visible{border-color:var(--gate-dor);outline:none}
+.gtv .vpCatSel.on{border-color:var(--gate-dor);color:var(--gate-dor)}
+.gtv .vpCatSel option{color:#1b2333;background:#fff}
+.gtv .vpFaint{opacity:.42;font-size:12px;font-weight:500;transition:opacity .2s}
+.gtv .vpFaint svg{width:13px;height:13px}
+.gtv .vpFaint:hover,.gtv .vpFaint:focus-visible{opacity:1}
+.gtv .vpFoot{grid-column:auto;grid-row:auto;align-self:auto;margin-top:auto;padding:0 0 0 16px}
+
+@media (max-width:900px){
+  .gtv .vpSide{grid-column:1;grid-row:auto;order:1;height:auto!important}
+  .gtv .vpSide .vpList{flex:none}
+}
+
+/* in-panel yes/no question */
+.gtvAdm .gaBox{position:relative}
+.gtvAdm .gaAsk{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:16px;background:rgba(16,26,46,.45);border-radius:18px}
+.gtvAdm .gaAskIn{width:min(420px,100%);background:#fff;border-radius:14px;padding:18px 18px 14px;box-shadow:0 20px 50px -12px rgba(0,0,0,.5)}
+.gtvAdm .gaAskIn p{margin:0 0 14px;font-size:14.5px;line-height:1.45}
+.gtvAdm .gaAskBtns{display:flex;justify-content:flex-end;gap:8px}
+.gtvAdm .gaDanger{background:#c0263d;border-color:#c0263d;color:#fff}
+.gtvAdm .gaDanger:hover{filter:brightness(1.08);border-color:#c0263d}
+
+/* ---------- v6: kicker + staff login + category filter in the header row; first clip level with the TV ---------- */
+.gtv .vpTop{grid-column:1;grid-row:1;align-self:end;display:flex;flex-direction:column;gap:8px;min-width:0}
+.gtv .vpTop .vpKick{grid-column:auto;grid-row:auto;align-self:auto}
+.gtv .vpFoot{justify-content:flex-end;padding:0 4px 0 0}
+@media (max-width:900px){.gtv .vpTop{grid-column:1;grid-row:auto;order:-2}.gtv .vpHeading{order:-1}}
+
+/* staff panel rows: category on top, each subtitle button beside its own title */
+.gtvAdm .gaRow{grid-template-columns:22px 22px 112px minmax(0,1fr) auto}
+.gtvAdm .gaTitles{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;align-items:center}
+.gtvAdm .gaTitles .gaProg,.gtvAdm .gaTitles .gaErr{grid-column:1/-1}
+.gtvAdm .gaSubHead{font-size:11px;color:var(--a-mut);text-transform:uppercase;letter-spacing:.06em;text-align:center}
+.gtvAdm .gaSubCell{display:flex;align-items:center;min-width:72px}
+@media (max-width:700px){
+  .gtvAdm .gaRow{grid-template-columns:22px 86px minmax(0,1fr);grid-template-areas:"grip th move" "no titles titles"}
+  .gtvAdm .gaMove{justify-content:flex-end}
+  .gtvAdm .gaTitles{grid-area:titles}
+}
+
+/* v7: list starts 3px lower; list scrollbar in the same dark orange */
+.gtv .vpSide .vpList{margin-top:3px;scrollbar-color:var(--gate-dor) transparent}
+.gtv .vpList::-webkit-scrollbar-thumb{background:var(--gate-dor)}
+
+/* ---------- v8: light / dark background switch (sun / moon) ---------- */
+.gtv{padding:16px;border-radius:18px;transition:background-color .3s,color .3s}
+.gtv[data-theme="light"]{background:transparent}
+.gtv[data-theme="dark"]{background:#0d1527;color:var(--tx)}
+.gtv .vpTheme{grid-column:2;grid-row:1;justify-self:end;align-self:center;display:flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden}
+.gtv .vpTheme button{width:34px;height:28px;display:grid;place-items:center;border:0;background:none;color:var(--mut);cursor:pointer;padding:0;transition:color .2s,background .2s}
+.gtv .vpTheme button svg{width:15px;height:15px}
+.gtv .vpTheme button:hover{color:var(--tx)}
+.gtv .vpTheme button.on{background:var(--gate-dor);color:#fff}
+.gtv .vpTheme button:focus-visible{outline:2px solid var(--gate-dor);outline-offset:-2px}
+.gtv[data-theme="dark"] .vpCatSel option{color:#e7efff;background:#0d1527}
+@media (max-width:900px){.gtv .vpTheme{grid-column:1;grid-row:auto;order:-1;justify-self:center}}
+@media (max-width:560px){.gtv{padding:12px 10px}}
+
+/* v9: BG / EN switch above the sun / moon, top right */
+.gtv .vpCtl{grid-column:2;grid-row:1;justify-self:end;align-self:center;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.gtv .vpCtl .vpTheme{grid-column:auto;grid-row:auto;justify-self:auto;align-self:auto}
+.gtv .vpLang{display:flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden}
+.gtv .vpLang button{width:34px;height:26px;border:0;background:none;color:var(--mut);font:700 11px var(--fm);letter-spacing:.04em;cursor:pointer;padding:0;transition:color .2s,background .2s}
+.gtv .vpLang button:hover{color:var(--tx)}
+.gtv .vpLang button.on{background:var(--tx);color:var(--on-bg,#fff)}
+.gtv[data-theme="dark"] .vpLang button.on{--on-bg:#0d1527}
+.gtv .vpLang button:focus-visible{outline:2px solid var(--gate-dor);outline-offset:-2px}
+@media (max-width:900px){.gtv .vpCtl{grid-column:1;grid-row:auto;order:-1;justify-self:center;flex-direction:row;align-items:center}}
+
+/* v10: sun / moon above the TV's left corner, BG / EN above its right corner (both on the title row, level with each other) */
+.gtv .vpCtl{grid-column:2;grid-row:1;justify-self:stretch;align-self:end;flex-direction:row;align-items:flex-end;justify-content:space-between;padding:0 6px 4px;pointer-events:none}
+.gtv .vpCtl>*{pointer-events:auto}
+.gtv .vpTheme button,.gtv .vpLang button{height:26px}
+@media (max-width:900px){.gtv .vpCtl{grid-column:1;grid-row:auto;order:-1;justify-self:stretch;padding:0 2px}}
+.gtv .vpCtl{padding-bottom:1px}  /* v11: both switches 3px lower */
+/* v12: sun / moon back on the right, above BG / EN */
+.gtv .vpCtl{justify-self:end;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:6px}
+@media (max-width:900px){.gtv .vpCtl{justify-self:center;flex-direction:row;align-items:center}}
+/* v13: both switches about 20% smaller */
+.gtv .vpTheme button,.gtv .vpLang button{width:27px;height:21px}
+.gtv .vpTheme button svg{width:12px;height:12px}
+.gtv .vpLang button{font-size:9px}
+.gtv .vpCtl{gap:5px}
+
+/* v14: the module is its own card; the sun / moon recolours only this rectangle, never the host page */
+.gtv{padding:22px 24px 24px;border-radius:18px;border:1px solid rgba(20,35,70,.1);box-shadow:0 6px 24px -14px rgba(20,35,70,.25);transition:background-color .3s,border-color .3s,box-shadow .3s}
+.gtv[data-theme="light"]{background:#fff}
+.gtv[data-theme="dark"]{background:#0d1527;border-color:rgba(120,170,255,.16);box-shadow:0 6px 24px -14px rgba(0,0,0,.6)}
+@media (max-width:560px){.gtv{padding:14px 12px}}
+.gtv .vpCopy{top:calc(100% + 9px)}  /* v15: copyright halfway between the slider and the bottom edge of the TV */
+.gtv .vpVolPct{top:calc(100% + 9px)}  /* v16: volume % on the same line as the copyright */

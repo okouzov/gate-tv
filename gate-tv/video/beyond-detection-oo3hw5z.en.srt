@@ -1,0 +1,124 @@
+1
+00:00:00,500 --> 00:00:05,140
+Imagine a public meeting. A speaker presents the budget.
+
+2
+00:00:05,190 --> 00:00:10,750
+Someone posts a comment: “Don’t believe her budget figures. She’s an idiot.”
+
+3
+00:00:10,800 --> 00:00:14,560
+If you wanted to check the figures, you could open the budget.
+
+4
+00:00:14,610 --> 00:00:20,890
+But look again at the comment. What reason does it actually give?
+
+5
+00:00:20,940 --> 00:00:24,730
+Now imagine finding those same words in three places.
+
+6
+00:00:24,780 --> 00:00:31,450
+One person wrote them. A journalist quoted them. A reader repeated them to object.
+
+7
+00:00:31,500 --> 00:00:36,090
+An AI system searching thousands of posts could find all three.
+
+8
+00:00:36,140 --> 00:00:42,760
+Counting them as three people attacking the speaker would already change the story.
+
+9
+00:00:42,810 --> 00:00:48,550
+In Bulgaria and Romania, the Bulgarian–Romanian Observatory of Digital Media, known as BROD,
+
+10
+00:00:48,600 --> 00:00:54,400
+brings together researchers, fact-checkers and media literacy educators.
+
+11
+00:00:54,450 --> 00:01:02,230
+At Sofia University’s GATE Institute, researchers contribute expertise in Bulgarian language and context.
+
+12
+00:01:02,280 --> 00:01:10,250
+They also develop ways to study how people argue and how stories take shape across many sources.
+
+13
+00:01:10,300 --> 00:01:15,310
+GATE’s PlugInfo prototype explores how to reconstruct an argument.
+
+14
+00:01:15,360 --> 00:01:21,170
+In our example, the insult is the speaker’s entire reason for dismissing the figures.
+
+15
+00:01:21,220 --> 00:01:27,610
+Imagine a different objection: “This expense appears twice. Look at these two rows.”
+
+16
+00:01:27,660 --> 00:01:29,900
+Now there’s something we can check.
+
+17
+00:01:29,950 --> 00:01:37,570
+Both comments reject the figures. Only the second tells us where to look for evidence.
+
+18
+00:01:37,620 --> 00:01:42,410
+Does this way of dismissing evidence keep turning up in public debate?
+
+19
+00:01:42,460 --> 00:01:44,940
+One comment gives us a question.
+
+20
+00:01:44,990 --> 00:01:52,060
+To answer it, we need a collection of texts, examples that fit, and others that might challenge our reading.
+
+21
+00:01:52,110 --> 00:01:56,890
+GATE’s PODIA application helps researchers examine such patterns.
+
+22
+00:01:56,940 --> 00:02:04,960
+Its work on election discourse has reached readers through Narrative Atlas reports published through BROD.
+
+23
+00:02:05,010 --> 00:02:10,380
+Who wrote the article? Who made the remark? Who was it aimed at?
+
+24
+00:02:10,430 --> 00:02:15,550
+Another strand of GATE’s research explores how to describe those roles and relationships explicitly,
+
+25
+00:02:15,600 --> 00:02:20,040
+so other researchers can follow an interpretation.
+
+26
+00:02:20,090 --> 00:02:23,370
+Sometimes the original exchange is missing.
+
+27
+00:02:23,420 --> 00:02:30,560
+Then the most informative thing a reviewer can record is exactly what remains unclear.
+
+28
+00:02:30,610 --> 00:02:34,820
+Back at the meeting, we can now explain how the comment works.
+
+29
+00:02:34,870 --> 00:02:38,630
+Whether the figures are accurate still takes a budget check.
+
+30
+00:02:38,680 --> 00:02:42,840
+Whether anyone changed their mind takes different evidence again.
+
+31
+00:02:42,890 --> 00:02:48,100
+That leaves a question worth asking whenever AI helps us interpret a story:
+
